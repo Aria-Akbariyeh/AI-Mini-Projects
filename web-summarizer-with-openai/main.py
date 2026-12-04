@@ -22,21 +22,12 @@ text = soup.get_text(separator=" ", strip=True)
 
 
 
-# ------------- Load API key from .env file -------------# 
-load_dotenv()
 
+OLLAMA_BASE_URL = "http://localhost:11434/v1"
 
+ollama = OpenAI(base_url=OLLAMA_BASE_URL, api_key='ollama')
 
-# ------------- Use openai api -------------# 
-client = OpenAI()
+response = ollama.chat.completions.create(model="llama3.2", messages=[{"role": "user", "content": f"Summarize the following in 3 bullet points:{text}" }])
 
-# use the new responsses API: https://api.openai.com/v1/responses
-response_ai = client.responses.create(
-    model="gpt-5-mini",
-    instructions="Summarize the following webpage in 3 bullet points.",
-    input=text
-)
-
-print(response_ai.output_text)
-
+print(response.choices[0].message.content)
 
